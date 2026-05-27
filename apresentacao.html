@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050714">
+<title>CEFIS·AI — Apresentação</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-base: #0A0E1F;
+    --bg-deep: #050714;
+    --neon-cyan: #00F0FF;
+    --neon-magenta: #FF2D87;
+    --neon-lime: #B6FF1A;
+    --neon-violet: #B14EFF;
+    --neon-blue: #4D7CFF;
+    --neon-amber: #FFB800;
+    --glass-bg: rgba(255,255,255,0.035);
+    --glass-bg-hover: rgba(255,255,255,0.06);
+    --glass-border: rgba(255,255,255,0.08);
+    --text-primary: #FFFFFF;
+    --text-muted: rgba(255,255,255,0.55);
+  }
+  * { -webkit-font-smoothing: antialiased; }
+  html, body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+  body {
+    background-image:
+      radial-gradient(at 15% 8%, rgba(177,78,255,0.22) 0%, transparent 50%),
+      radial-gradient(at 85% 25%, rgba(0,240,255,0.16) 0%, transparent 45%),
+      radial-gradient(at 50% 75%, rgba(255,45,135,0.14) 0%, transparent 50%),
+      radial-gradient(at 90% 95%, rgba(182,255,26,0.08) 0%, transparent 45%),
+      linear-gradient(180deg, #0A0E1F, #050714);
+    background-attachment: fixed;
+    scroll-behavior: smooth;
+  }
+  .display { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.03em; font-weight: 700; }
+  .mono { font-family: 'JetBrains Mono', monospace; letter-spacing: -0.02em; }
+
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--glass-border);
+  }
+  .glass-strong {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(30px) saturate(200%);
+    -webkit-backdrop-filter: blur(30px) saturate(200%);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #00F0FF 0%, #FF2D87 50%, #B14EFF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .gradient-text-cool {
+    background: linear-gradient(135deg, #00F0FF 0%, #B14EFF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .gradient-text-warm {
+    background: linear-gradient(135deg, #FFB800 0%, #FF2D87 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .gradient-text-lime {
+    background: linear-gradient(135deg, #B6FF1A 0%, #00F0FF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .label-tiny {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  /* Slide layout */
+  .slide {
+    min-height: 100vh;
+    padding: 80px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    scroll-snap-align: start;
+  }
+  @media (max-width: 900px) {
+    .slide { padding: 60px 24px; }
+  }
+
+  /* iPhone mockup */
+  .iphone {
+    width: 296px;
+    height: 612px;
+    background: #000;
+    border-radius: 44px;
+    padding: 11px;
+    box-shadow:
+      0 30px 80px rgba(0,240,255,0.20),
+      0 0 0 1px rgba(255,255,255,0.10),
+      0 0 60px rgba(177,78,255,0.25),
+      inset 0 0 0 2px rgba(255,255,255,0.04);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .iphone::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    height: 26px;
+    background: #000;
+    border-radius: 16px;
+    z-index: 10;
+  }
+  .iphone-screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 33px;
+    overflow: hidden;
+    background: #050714;
+    position: relative;
+  }
+  .iphone-screen iframe {
+    width: 480px;
+    height: 1037px;
+    transform: scale(0.5708);
+    transform-origin: 0 0;
+    border: 0;
+    display: block;
+  }
+  .iphone-glow {
+    position: absolute;
+    inset: -40px;
+    background: radial-gradient(circle, rgba(0,240,255,0.25), transparent 60%);
+    z-index: -1;
+    pointer-events: none;
+    filter: blur(30px);
+  }
+
+  /* Section number badge */
+  .slide-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: rgba(255,255,255,0.35);
+    font-weight: 700;
+  }
+
+  /* Big stats */
+  .megastat {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+
+  /* Progress dots indicator on the right */
+  .progress-rail {
+    position: fixed;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 100;
+  }
+  .progress-rail a {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    transition: all 0.2s;
+    display: block;
+  }
+  .progress-rail a:hover { background: rgba(255,255,255,0.5); }
+  .progress-rail a.active {
+    background: var(--neon-cyan);
+    box-shadow: 0 0 8px var(--neon-cyan);
+    width: 8px;
+    height: 8px;
+  }
+
+  /* Top brand bar */
+  .top-bar {
+    position: fixed;
+    top: 18px;
+    left: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 100;
+  }
+  .top-bar .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--neon-lime);
+    box-shadow: 0 0 10px var(--neon-lime);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* Cards */
+  .card-tilt {
+    transition: transform 0.3s cubic-bezier(.16,1,.3,1);
+  }
+  .card-tilt:hover {
+    transform: translateY(-4px) scale(1.01);
+  }
+
+  /* Pulsing ring around iphone on hover */
+  .iphone-wrap {
+    position: relative;
+    display: inline-block;
+  }
+  .iphone-wrap::after {
+    content: '';
+    position: absolute;
+    inset: -18px;
+    border-radius: 60px;
+    border: 1px solid rgba(0,240,255,0.18);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .iphone-wrap:hover::after { opacity: 1; }
+
+  /* Particles bg */
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.45;
+  }
+
+  /* Tag pill */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-radius: 999px;
+    border: 1px solid;
+  }
+  .pill-cyan   { background: rgba(0,240,255,0.10); color: var(--neon-cyan); border-color: rgba(0,240,255,0.30); }
+  .pill-violet { background: rgba(177,78,255,0.10); color: var(--neon-violet); border-color: rgba(177,78,255,0.30); }
+  .pill-lime   { background: rgba(182,255,26,0.10); color: var(--neon-lime); border-color: rgba(182,255,26,0.30); }
+  .pill-amber  { background: rgba(255,184,0,0.10); color: var(--neon-amber); border-color: rgba(255,184,0,0.30); }
+  .pill-magenta{ background: rgba(255,45,135,0.10); color: var(--neon-magenta); border-color: rgba(255,45,135,0.30); }
+
+  /* Section divider */
+  .divider-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  }
+
+  /* Animated entrance */
+  .fade-up { animation: fadeUp 0.8s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* CTA button */
+  .btn-cta {
+    background: linear-gradient(135deg, var(--neon-lime), var(--neon-cyan));
+    color: #050714;
+    font-weight: 800;
+    padding: 14px 28px;
+    border-radius: 16px;
+    border: 0;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 0 32px rgba(182,255,26,0.3);
+  }
+  .btn-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 48px rgba(182,255,26,0.5);
+  }
+  .btn-ghost {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: white;
+    font-weight: 600;
+    padding: 14px 28px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .btn-ghost:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.2);
+  }
+</style>
+</head>
+<body>
+
+<canvas class="particles" id="particles"></canvas>
+
+<!-- Top brand -->
+<div class="top-bar">
+  <span class="dot"></span>
+  <span class="label-tiny text-white/60">CEFIS · AI</span>
+  <span class="label-tiny text-white/30 ml-2">DECK · v1.0</span>
+</div>
+
+<!-- Progress rail -->
+<nav class="progress-rail" id="progress-rail"></nav>
+
+<!-- ================ SLIDE 1: COVER ================ -->
+<section class="slide" id="s1">
+  <div class="max-w-5xl mx-auto w-full text-center">
+    <div class="flex justify-center mb-8 fade-up">
+      <div class="relative">
+        <div class="absolute inset-0 rounded-full" style="background:radial-gradient(circle,rgba(0,240,255,0.5),transparent 70%); transform:scale(2.4); filter:blur(20px)"></div>
+        <svg viewBox="0 0 80 80" width="96" height="96" class="relative" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="owlCover" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3A6E"/><stop offset="1" stop-color="#0A2540"/></linearGradient></defs>
+          <ellipse cx="40" cy="44" rx="28" ry="30" fill="url(#owlCover)"/>
+          <circle cx="29" cy="36" r="11" fill="white"/><circle cx="51" cy="36" r="11" fill="white"/>
+          <circle cx="29" cy="37" r="5.5" fill="#0A2540"/><circle cx="51" cy="37" r="5.5" fill="#0A2540"/>
+          <circle cx="29" cy="35" r="2.5" fill="#00F0FF"/><circle cx="51" cy="35" r="2.5" fill="#00F0FF"/>
+          <circle cx="30.5" cy="34" r="1.5" fill="white"/><circle cx="52.5" cy="34" r="1.5" fill="white"/>
+          <path d="M40 42 L36 47 L44 47 Z" fill="#FFB800"/>
+        </svg>
+      </div>
+    </div>
+    <div class="label-tiny text-white/45 mb-4 fade-up" style="animation-delay:.1s">TUTOR DE APRENDIZADO COM IA · HACKATHON CEFIS · 26·05·2026</div>
+    <h1 class="display text-[88px] leading-[0.95] mb-4 fade-up" style="animation-delay:.2s">Concluir<br><span class="gradient-text">seu curso</span></h1>
+    <h1 class="display text-[44px] leading-[1.05] mb-10 fade-up" style="animation-delay:.3s">nunca foi tão rápido e fácil.</h1>
+    <p class="text-white/55 max-w-xl mx-auto text-lg leading-relaxed mb-10 fade-up" style="animation-delay:.4s">
+      Um tutor IA que cruza seu perfil com <span class="text-white font-bold">476 cursos reais</span> da CEFIS, monta sua trilha em 2 minutos e te puxa até o fim — não só até o começo.
+    </p>
+    <div class="flex items-center justify-center gap-3 fade-up" style="animation-delay:.5s">
+      <a href="index.html" target="_blank" class="btn-cta">
+        Ver a demo ao vivo
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>
+      </a>
+      <a href="#s2" class="btn-ghost">Scroll pra apresentação ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SLIDE 2: O PROBLEMA ================ -->
+<section class="slide" id="s2">
+  <div class="max-w-6xl mx-auto w-full">
+    <div class="slide-num mb-4">01 / 13 · O PROBLEMA</div>
+    <h2 class="display text-6xl leading-tight mb-8 max-w-3xl">
+      <span class="gradient-text-warm">88%</span> dos alunos<br>começam um curso online.
+    </h2>
+    <h2 class="display text-5xl leading-tight mb-12 max-w-3xl text-white/55">
+      Só <span class="gradient-text-warm">12%</span> terminam.
+    </h2>
+
+    <div class="grid grid-cols-3 gap-4 mb-10">
+      <div class="glass rounded-3xl p-6">
+        <div class="megastat text-5xl gradient-text-warm">7 dias</div>
+        <div class="text-sm text-white/65 mt-2">tempo médio até o abandono em cursos auto-guiados.</div>
+      </div>
+      <div class="glass rounded-3xl p-6">
+        <div class="megastat text-5xl gradient-text-warm">17×</div>
+        <div class="text-sm text-white/65 mt-2">aluno que perde a 1ª semana tem 17× mais chance de nunca voltar.</div>
+      </div>
+      <div class="glass rounded-3xl p-6">
+        <div class="megastat text-5xl gradient-text-warm">R$ 0</div>
+        <div class="text-sm text-white/65 mt-2">valor real entregue ao aluno que pagou e não terminou.</div>
+      </div>
+    </div>
+
+    <div class="glass-strong rounded-3xl p-6 max-w-3xl">
+      <div class="label-tiny text-white/45 mb-2">DIAGNÓSTICO</div>
+      <p class="text-xl leading-relaxed">
+        O problema da educação digital <span class="text-white font-bold">não é falta de conteúdo</span> — é <span class="gradient-text">retenção</span>.
+        Catálogo enorme, fricção no início, sem rastro emocional pra voltar amanhã.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SLIDE 3: O QUE A CEFIS PEDIU ================ -->
+<section class="slide" id="s3">
+  <div class="max-w-6xl mx-auto w-full">
+    <div class="slide-num mb-4">02 / 13 · O DESAFIO</div>
+    <h2 class="display text-6xl leading-tight mb-3">O que a CEFIS pediu.</h2>
+    <p class="text-white/55 text-lg mb-10 max-w-2xl">Briefing oficial: tutor IA que personalize aprendizado e use o catálogo real da plataforma.</p>
+
+    <div class="grid grid-cols-3 gap-5 mb-8">
+      <div class="glass rounded-3xl p-6 card-tilt">
+        <span class="pill pill-cyan mb-3">OBRIGATÓRIO</span>
+        <h3 class="display text-xl mt-3 mb-2">Onboarding</h3>
+        <p class="text-sm text-white/65">Coleta de perfil, objetivos, experiência e nível de conhecimento.</p>
+      </div>
+      <div class="glass rounded-3xl p-6 card-tilt">
+        <span class="pill pill-cyan mb-3">OBRIGATÓRIO</span>
+        <h3 class="display text-xl mt-3 mb-2">Diagnóstico</h3>
+        <p class="text-sm text-white/65">Identificação do que o aluno precisa aprender pra atingir o objetivo.</p>
+      </div>
+      <div class="glass rounded-3xl p-6 card-tilt">
+        <span class="pill pill-cyan mb-3">OBRIGATÓRIO</span>
+        <h3 class="display text-xl mt-3 mb-2">Plano de estudos</h3>
+        <p class="text-sm text-white/65">Conteúdo CEFIS + material IA, adaptado ao tempo do aluno.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-3 mb-8">
+      <div class="glass rounded-2xl p-4">
+        <span class="pill pill-violet mb-2 text-[9px]">DIFERENCIAL</span>
+        <div class="text-sm font-bold mt-2">Estilo de aprendizagem</div>
+      </div>
+      <div class="glass rounded-2xl p-4">
+        <span class="pill pill-violet mb-2 text-[9px]">DIFERENCIAL</span>
+        <div class="text-sm font-bold mt-2">Conteúdo original gerado</div>
+      </div>
+      <div class="glass rounded-2xl p-4">
+        <span class="pill pill-violet mb-2 text-[9px]">DIFERENCIAL</span>
+        <div class="text-sm font-bold mt-2">Múltiplos formatos (áudio)</div>
+      </div>
+      <div class="glass rounded-2xl p-4">
+        <span class="pill pill-violet mb-2 text-[9px]">DIFERENCIAL</span>
+        <div class="text-sm font-bold mt-2">Acompanhamento contínuo</div>
+      </div>
+      <div class="glass rounded-2xl p-4">
+        <span class="pill pill-violet mb-2 text-[9px]">DIFERENCIAL</span>
+        <div class="text-sm font-bold mt-2">Q&A sobre conteúdo</div>
+      </div>
+      <div class="glass rounded-2xl p-4">
+        <span class="pill pill-violet mb-2 text-[9px]">DIFERENCIAL</span>
+        <div class="text-sm font-bold mt-2">UI bem projetada</div>
+      </div>
+    </div>
+
+    <div class="rounded-3xl p-6 max-w-3xl" style="background:linear-gradient(135deg, rgba(182,255,26,0.10), rgba(0,240,255,0.10)); border:1px solid rgba(182,255,26,0.25)">
+      <div class="label-tiny mb-2" style="color:#B6FF1A">NOSSA RESPOSTA</div>
+      <p class="text-xl leading-relaxed">Cobrimos os <span class="font-bold">3 obrigatórios</span> + os <span class="font-bold">6 diferenciais</span>. E fomos além: pensamos em retenção, não só personalização.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SLIDE 4: A IDEIA ================ -->
+<section class="slide" id="s4">
+  <div class="max-w-6xl mx-auto w-full">
+    <div class="slide-num mb-4">03 / 13 · A IDEIA</div>
+    <h2 class="display text-7xl leading-[0.95] mb-8 max-w-4xl">
+      O tutor IA <br>não pode ser <span class="gradient-text">só um chatbot</span>.
+    </h2>
+    <p class="text-2xl text-white/65 leading-relaxed mb-10 max-w-3xl">
+      Tem que ser um <span class="text-white font-bold">produto</span> com a mesma adictividade do TikTok, a mesma clareza do Duolingo e a mesma profundidade que a CEFIS já tem no catálogo.
+    </p>
+
+    <div class="grid grid-cols-3 gap-4">
+      <div class="glass-strong rounded-3xl p-6">
+        <div class="text-3xl mb-3">🧠</div>
+        <h4 class="display text-lg mb-1">Personaliza tudo</h4>
+        <p class="text-sm text-white/60">Perfil + estilo + objetivo + tempo — cada aluno tem trilha única.</p>
+      </div>
+      <div class="glass-strong rounded-3xl p-6">
+        <div class="text-3xl mb-3">🎬</div>
+        <h4 class="display text-lg mb-1">Formato moderno</h4>
+        <p class="text-sm text-white/60">Vertical, swipe, dopamina. Mesmo loop do TikTok aplicado a aprendizagem.</p>
+      </div>
+      <div class="glass-strong rounded-3xl p-6">
+        <div class="text-3xl mb-3">🔥</div>
+        <h4 class="display text-lg mb-1">Te puxa de volta</h4>
+        <p class="text-sm text-white/60">XP, badges, streak, frase do dia, check-in. Razão pra abrir AMANHÃ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SLIDE: MASCOTE (Cefi 🦉) ================ -->
+<section class="slide" id="s-mascote">
+  <div class="max-w-6xl mx-auto w-full grid grid-cols-12 gap-12 items-center">
+    <div class="col-span-5 flex justify-center">
+      <div class="relative">
+        <!-- multi-layer glow -->
+        <div class="absolute inset-0" style="background:radial-gradient(circle, rgba(0,240,255,0.40), rgba(177,78,255,0.30) 40%, transparent 70%); transform:scale(2.4); filter:blur(50px); z-index:-1"></div>
+        <div class="absolute inset-0 rounded-full" style="border:1px solid rgba(0,240,255,0.25); transform:scale(1.5); animation:pulse 3s ease-in-out infinite"></div>
+        <svg viewBox="0 0 80 80" width="280" height="280" class="relative block" style="filter:drop-shadow(0 0 30px rgba(0,240,255,0.5))" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="owlMascot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3A6E"/><stop offset="1" stop-color="#0A2540"/></linearGradient></defs>
+          <ellipse cx="40" cy="44" rx="28" ry="30" fill="url(#owlMascot)"/>
+          <circle cx="29" cy="36" r="11" fill="white"/><circle cx="51" cy="36" r="11" fill="white"/>
+          <circle cx="29" cy="37" r="5.5" fill="#0A2540"/><circle cx="51" cy="37" r="5.5" fill="#0A2540"/>
+          <circle cx="29" cy="35" r="2.5" fill="#00F0FF"/><circle cx="51" cy="35" r="2.5" fill="#00F0FF"/>
+          <circle cx="30.5" cy="34" r="1.5" fill="white"/><circle cx="52.5" cy="34" r="1.5" fill="white"/>
+          <path d="M40 42 L36 47 L44 47 Z" fill="#FFB800"/>
+          <path d="M14 30 Q10 14 22 18 Q22 24 18 30 Z" fill="url(#owlMascot)"/>
+          <path d="M66 30 Q70 14 58 18 Q58 24 62 30 Z" fill="url(#owlMascot)"/>
+          <ellipse cx="40" cy="65" rx="4" ry="6" fill="#FFB800"/>
+        </svg>
+        <div class="absolute -top-2 right-0 px-3 py-1.5 rounded-full text-xs font-bold mono" style="background:rgba(0,240,255,0.15); color:var(--neon-cyan); border:1px solid rgba(0,240,255,0.4); backdrop-filter:blur(8px)">CEFI · TUTOR IA</div>
+      </div>
+    </div>
+    <div class="col-span-7">
+      <div class="slide-num mb-4">04 / 13 · MASCOTE</div>
+      <span class="pill pill-cyan mb-3">IDENTIDADE</span>
+      <h2 class="display text-5xl leading-tight mb-5 mt-4">
+        Por que <span class="gradient-text-cool">uma coruja</span>?
+      </h2>
+      <p class="text-white/65 text-lg leading-relaxed mb-8">
+        IA sem cara é fria. Marca sem voz é genérica. <span class="text-white font-bold">Cefi</span> resolve os dois: dá rosto, jeito e personalidade pro tutor — sem cair no clichê do robô sorridente.
+      </p>
+
+      <div class="grid grid-cols-2 gap-3 max-w-lg">
+        <div class="glass rounded-2xl p-4">
+          <div class="text-xl mb-1">🧠</div>
+          <div class="font-bold text-sm">Símbolo universal de sabedoria</div>
+          <div class="text-xs text-white/60 mt-1">De Atena ao Duolingo, a coruja sempre representou aprender.</div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <div class="text-xl mb-1">👁️</div>
+          <div class="font-bold text-sm">Vê no escuro</div>
+          <div class="text-xs text-white/60 mt-1">Metáfora exata da IA: enxerga lacunas que o aluno não vê.</div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <div class="text-xl mb-1">😌</div>
+          <div class="font-bold text-sm">Calmo e encorajador</div>
+          <div class="text-xs text-white/60 mt-1">Não é robô frio. Tem voz, humor e jeito brasileiro.</div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <div class="text-xl mb-1">💬</div>
+          <div class="font-bold text-sm">"Bora!" · "Show!" · "Vai lá!"</div>
+          <div class="text-xs text-white/60 mt-1">Linguagem próxima, nunca corporativa. Aluno se sente em casa.</div>
+        </div>
+      </div>
+
+      <div class="mt-6 rounded-2xl p-5 max-w-lg" style="background:linear-gradient(135deg, rgba(0,240,255,0.08), rgba(177,78,255,0.08)); border:1px solid rgba(0,240,255,0.22)">
+        <div class="label-tiny mb-2" style="color:var(--neon-cyan)">DO NOME</div>
+        <p class="text-base leading-relaxed">
+          <span class="font-bold">Cefi</span> = CEFIS encurtado, com afeto. Três sílabas, fácil de falar, fácil de lembrar — já vira a relação que o aluno tem com a marca.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SLIDE 5: ONBOARDING ================ -->
+<section class="slide" id="s5">
+  <div class="max-w-6xl mx-auto w-full grid grid-cols-12 gap-10 items-center">
+    <div class="col-span-7">
+      <div class="slide-num mb-4">05 / 13 · ONBOARDING</div>
+      <span class="pill pill-cyan mb-3">TELA 1</span>
+      <h2 class="display text-5xl leading-tight mb-5 mt-4">
+        Chat com <span class="gradient-text">streaming real</span>.<br>
+        Sete perguntas, dois minutos.
+      </h2>
+      <p class="text-white/65 text-lg leading-relaxed mb-6">
+        Em vez de formulário, o Cefi conversa. Cada resposta já dispara XP e desbloqueia badges — gamificação <span class="text-white font-bold">desde a primeira interação</span>.
+      </p>
+
+      <div class="space-y-3 max-w-md">
+        <div class="flex items-start gap-3 glass rounded-2xl p-3">
+          <div class="text-xl">🎯</div>
+          <div>
+            <div class="font-bold text-sm">Por que chat?</div>
+            <div class="text-xs text-white/60 mt-0.5">Menor fricção. Aluno acha que tá conversando, não respondendo questionário.</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 glass rounded-2xl p-3">
+          <div class="text-xl">⚡</div>
+          <div>
+            <div class="font-bold text-sm">Por que XP imediato?</div>
+            <div class="text-xs text-white/60 mt-0.5">Dopamina-loop começa antes mesmo do conteúdo. Compromisso emocional cedo.</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 glass rounded-2xl p-3">
+          <div class="text-xl">🎨</div>
+          <div>
+            <div class="font-bold text-sm">Por que estilo de aprendizagem?</div>
+            <div class="text-xs text-white/60 mt-0.5">Visual / auditivo / cinestésico → muda o material recomendado em cada curso.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-span-5 flex justify-center">
+      <div class="iphone-wrap">
+        <div class="iphone-glow"></div>
+        <div class="iphone">
+          <div class="iphone-screen">
+            <iframe src="index.html?demo=chat" loading="lazy" title="Onboarding"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SLIDE 6: DIAGNÓSTICO ================ -->
+<section class="slide" id="s6">
+  <div class="max-w-6xl mx-auto w-full grid grid-cols-12 gap-10 items-center">
+    <div class="col-span-5 flex justify-center">
+      <div class="iphone-wrap">
+        <div class="iphone-glow" style="background:radial-gradient(circle, rgba(177,78,255,0.30), transparent 60%)"></div>
+        <div class="iphone">
+          <div class="iphone-screen">
+            <iframe src="index.html?demo=diagnostico" loading="lazy" title="Diagnóstico"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-span-7">
+      <div class="slide-num mb-4">06 / 13 · DIAGNÓSTICO</div>
+      <span class="pill pill-violet mb-3">TELA 2</span>
+      <h2 class="display text-5xl leading-tight mb-5 mt-4">
+        Não é só lacunas.<br>
+        É <span class="gradient-text">mapa de carreira</span><br>com salário.
+      </h2>
+      <p class="text-white/65 text-lg leading-relaxed mb-6">
+        Outros mostram "o que estudar". Mostramos <span class="text-white font-bold">pra onde isso te leva e quanto vale</span> — em meses e em reais. ROI emocional explícito.
+      </p>
+
+      <div class="grid grid-cols-2 gap-3 max-w-lg">
+        <div class="glass rounded-2xl p-4">
+          <div class="text-xl mb-1">🗺️</div>
+          <div class="font-bold text-sm">Roadmap de carreira</div>
+          <div class="text-xs text-white/60 mt-1">3 próximos cargos com faixa salarial em R$ + tempo médio.</div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <div class="text-xl mb-1">📊</div>
+          <div class="font-bold text-sm">Lacunas em 5 tópicos</div>
+          <div class="text-xs text-white/60 mt-1">Calibradas pelo nível de experiência declarado.</div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <div class="text-xl mb-1">🔥</div>
+          <div class="font-bold text-sm">3 hábitos personalizados</div>
+          <div class="text-xs text-white/60 mt-1">Diário, semanal e mensal — adaptados ao estilo do aluno.</div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <div class="text-xl mb-1">🏆</div>
+          <div class="font-bold text-sm">Badges desbloqueadas</div>
+          <div class="text-xs text-white/60 mt-1">Mostra conquistas + as próximas pra desbloquear.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SLIDE 7: PLANO ================ -->
+<section class="slide" id="s7">
+  <div class="max-w-6xl mx-auto w-full grid grid-cols-12 gap-10 items-center">
+    <div class="col-span-7">
+      <div class="slide-num mb-4">07 / 13 · PLANO DE ESTUDOS</div>
+      <span class="pill pill-lime mb-3">TELA 3</span>
+      <h2 class="display text-5xl leading-tight mb-5 mt-4">
+        Cursos reais.<br>
+        Quatro formatos por curso.<br>
+        Um clique <span class="gradient-text-lime">por humor</span>.
+      </h2>
+      <p class="text-white/65 text-lg leading-relaxed mb-6">
+        Cada curso da trilha vem com <span class="text-white font-bold">PDF resumo · Podcast IA · Quiz adaptativo · Modo Deitado</span>. O preferido pelo estilo do aluno vem destacado com ⭐.
+      </p>
+
+      <div class="space-y-3 max-w-lg">
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(0,240,255,0.15); border:1px solid rgba(0,240,255,0.35)">📄</div>
+          <div>
+            <div class="font-bold text-sm">PDF Resumo</div>
+            <div class="text-xs text-white/60">Pra quem aprende lendo. ~3 min, panorama completo do curso.</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(177,78,255,0.15); border:1px solid rgba(177,78,255,0.35)">🎧</div>
+          <div>
+            <div class="font-bold text-sm">Podcast IA · áudio real</div>
+            <div class="text-xs text-white/60">Trailer oficial CEFIS no player + roteiro narrado. Pra escutar no trajeto.</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(182,255,26,0.15); border:1px solid rgba(182,255,26,0.35)">🎯</div>
+          <div>
+            <div class="font-bold text-sm">Quiz adaptativo</div>
+            <div class="text-xs text-white/60">5 perguntas referenciando as aulas REAIS do curso.</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(255,45,135,0.15); border:1px solid rgba(255,45,135,0.35)">🛌</div>
+          <div>
+            <div class="font-bold text-sm">Modo Deitado</div>
+            <div class="text-xs text-white/60">Aulas reais em formato vertical 9:16. Próximo bloco.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-span-5 flex justify-center">
+      <div class="iphone-wrap">
+        <div class="iphone-glow" style="background:radial-gradient(circle, rgba(182,255,26,0.30), transparent 60%)"></div>
+        <div class="iphone">
+          <div class="iphone-screen">
+            <iframe src="index.html?demo=plano" loading="lazy" title="Plano de Estudos"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SLIDE 8: TIKTOK / SHORTS ================ -->
+<section class="slide" id="s8">
+  <div class="max-w-6xl mx-auto w-full grid grid-cols-12 gap-10 items-center">
+    <div class="col-span-5 flex justify-center">
+      <div class="iphone-wrap">
+        <div class="iphone-glow" style="background:radial-gradient(circle, rgba(255,45,135,0.35), transparent 60%)"></div>
+        <div class="iphone">
+          <div class="iphone-screen">
+            <iframe src="index.html?demo=shorts-full" loading="lazy" title="CEFIS Shorts · Modo Deitado"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-span-7">
+      <div class="slide-num mb-4">08 / 13 · CEFIS SHORTS</div>
+      <span class="pill pill-magenta mb-3">TELA 4 · NOSSO DIFERENCIAL MAIOR</span>
+      <h2 class="display text-6xl leading-[0.95] mb-5 mt-4">
+        Por que <span class="gradient-text">TikTok</span><br>na educação.
+      </h2>
+      <p class="text-white/65 text-lg leading-relaxed mb-6">
+        Gen Z consome <span class="text-white font-bold">95 min/dia</span> de vídeo vertical. Ed-tech ainda entrega vídeo horizontal de 30 min. <span class="gradient-text-warm">Tem algo errado aí.</span>
+      </p>
+
+      <div class="grid grid-cols-2 gap-3 mb-6 max-w-lg">
+        <div class="glass-strong rounded-2xl p-4">
+          <span class="pill pill-magenta text-[9px]">🎬 TRAILERS</span>
+          <div class="font-bold text-sm mt-2">Hooks de 60s por curso</div>
+          <div class="text-xs text-white/60 mt-1">"Esse erro de tributário custou R$ 800 mil." Swipe pra próximo.</div>
+        </div>
+        <div class="glass-strong rounded-2xl p-4">
+          <span class="pill pill-magenta text-[9px]">🛌 MODO DEITADO</span>
+          <div class="font-bold text-sm mt-2">Curso inteiro vertical</div>
+          <div class="text-xs text-white/60 mt-1">Aulas reais do CDN CEFIS em 9:16. Pra ver no metrô, deitado, etc.</div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl p-5" style="background:linear-gradient(135deg, rgba(255,45,135,0.10), rgba(177,78,255,0.10)); border:1px solid rgba(255,45,135,0.25)">
+        <div class="label-tiny text-white/55 mb-2">A INSIGHT</div>
+        <p class="leading-relaxed">
+          Se o aluno gasta 2h por dia no TikTok, a gente compete com o TikTok pela atenção. <span class="text-white font-bold">Não com o concorrente de cursos.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SLIDE 9: GAMIFICAÇÃO ================ -->
+<section class="slide" id="s9">
+  <div class="max-w-6xl mx-auto w-full grid grid-cols-12 gap-10 items-center">
+    <div class="col-span-7">
+      <div class="slide-num mb-4">09 / 13 · GAMIFICAÇÃO</div>
+      <span class="pill pill-amber mb-3">RETENÇÃO</span>
+      <h2 class="display text-5xl leading-tight mb-5 mt-4">
+        Por que XP, badges<br>e streak <span class="gradient-text-warm">não são enfeite</span>.
+      </h2>
+      <p class="text-white/65 text-lg leading-relaxed mb-6">
+        Duolingo chegou a 100M de usuários com gamificação séria. Não é por acaso: cada loop libera dopamina, cria pertencimento e gera <span class="text-white font-bold">razão emocional</span> pra voltar amanhã.
+      </p>
+
+      <div class="grid grid-cols-2 gap-3 max-w-lg">
+        <div class="glass rounded-2xl p-4">
+          <div class="megastat text-3xl gradient-text-lime">+25 XP</div>
+          <div class="text-xs text-white/60 mt-2">por resposta. Compromisso desde o 1º clique.</div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <div class="megastat text-3xl gradient-text-warm">8 badges</div>
+          <div class="text-xs text-white/60 mt-2">desbloqueáveis. Cada uma vira motivo pra voltar.</div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <div class="megastat text-3xl gradient-text">5 níveis</div>
+          <div class="text-xs text-white/60 mt-2">com nome próprio. Identidade dentro do produto.</div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <div class="megastat text-3xl gradient-text-cool">🔥 streak</div>
+          <div class="text-xs text-white/60 mt-2">diário. Pressão social interna sem precisar de amigos.</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-span-5 flex justify-center">
+      <div class="iphone-wrap">
+        <div class="iphone-glow" style="background:radial-gradient(circle, rgba(255,184,0,0.30), transparent 60%)"></div>
+        <div class="iphone">
+          <div class="iphone-screen">
+            <iframe src="index.html?demo=hoje" loading="lazy" title="Tela Hoje · gamificação"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SLIDE 10: CEFI Q&A ================ -->
+<section class="slide" id="s10">
+  <div class="max-w-6xl mx-auto w-full grid grid-cols-12 gap-10 items-center">
+    <div class="col-span-5 flex justify-center">
+      <div class="iphone-wrap">
+        <div class="iphone-glow" style="background:radial-gradient(circle, rgba(0,240,255,0.30), transparent 60%)"></div>
+        <div class="iphone">
+          <div class="iphone-screen">
+            <iframe src="index.html?demo=cefi-chat" loading="lazy" title="Cefi · Q&A"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-span-7">
+      <div class="slide-num mb-4">10 / 13 · TUTOR ON DEMAND</div>
+      <span class="pill pill-cyan mb-3">DIFERENCIAL · INTERAÇÃO DE DÚVIDAS</span>
+      <h2 class="display text-5xl leading-tight mb-5 mt-4">
+        Aluno pergunta.<br>
+        O Cefi <span class="gradient-text-cool">aponta o curso certo</span>.
+      </h2>
+      <p class="text-white/65 text-lg leading-relaxed mb-6">
+        Q&A livre: pergunta sobre <span class="text-white font-bold">ICMS, Reforma, eSocial, IFRS</span> — qualquer tema do catálogo. O Cefi devolve até 3 cursos relevantes com link direto pro material.
+      </p>
+
+      <div class="rounded-2xl p-5 max-w-md" style="background:rgba(0,240,255,0.06); border:1px solid rgba(0,240,255,0.25)">
+        <div class="label-tiny mb-2" style="color:var(--neon-cyan)">EXEMPLOS QUE FUNCIONAM</div>
+        <ul class="space-y-1.5 text-sm text-white/85">
+          <li>· "Como calcular ICMS?"</li>
+          <li>· "Diferença entre Lucro Real e Presumido"</li>
+          <li>· "O que muda com a Reforma Tributária?"</li>
+          <li>· "BPO financeiro"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SLIDE 11: FUTURO ================ -->
+<section class="slide" id="s11">
+  <div class="max-w-6xl mx-auto w-full">
+    <div class="slide-num mb-4">11 / 13 · ROADMAP</div>
+    <h2 class="display text-6xl leading-tight mb-3">Pra onde isso <span class="gradient-text">vai</span>.</h2>
+    <p class="text-white/55 text-lg mb-10 max-w-2xl">5 movimentos que a gente já enxerga depois do MVP.</p>
+
+    <div class="grid grid-cols-5 gap-4">
+      <div class="glass-strong rounded-3xl p-5 card-tilt relative overflow-hidden">
+        <div class="absolute -top-6 -right-6 text-6xl opacity-10">🏆</div>
+        <div class="text-3xl mb-3 relative">🏆</div>
+        <span class="pill pill-amber text-[9px]">Q3 · 2026</span>
+        <h3 class="display text-lg mt-3 mb-2 relative">Rankings</h3>
+        <p class="text-xs text-white/60 relative">Leaderboard com amigos, empresa, cidade. Estudo vira esporte.</p>
+      </div>
+
+      <div class="glass-strong rounded-3xl p-5 card-tilt relative overflow-hidden">
+        <div class="absolute -top-6 -right-6 text-6xl opacity-10">🎭</div>
+        <div class="text-3xl mb-3 relative">🎭</div>
+        <span class="pill pill-magenta text-[9px]">Q4 · 2026</span>
+        <h3 class="display text-lg mt-3 mb-2 relative">Novelas verticais</h3>
+        <p class="text-xs text-white/60 relative">Conteúdo dramático/cômico em episódios curtos. Cliffhanger por aula.</p>
+      </div>
+
+      <div class="glass-strong rounded-3xl p-5 card-tilt relative overflow-hidden">
+        <div class="absolute -top-6 -right-6 text-6xl opacity-10">🎨</div>
+        <div class="text-3xl mb-3 relative">🎨</div>
+        <span class="pill pill-violet text-[9px]">Q4 · 2026</span>
+        <h3 class="display text-lg mt-3 mb-2 relative">Ilustrações IA</h3>
+        <p class="text-xs text-white/60 relative">Cards visuais gerados de cada conceito. Aprendiz visual ganha muito.</p>
+      </div>
+
+      <div class="glass-strong rounded-3xl p-5 card-tilt relative overflow-hidden">
+        <div class="absolute -top-6 -right-6 text-6xl opacity-10">🗺️</div>
+        <div class="text-3xl mb-3 relative">🗺️</div>
+        <span class="pill pill-cyan text-[9px]">Q1 · 2027</span>
+        <h3 class="display text-lg mt-3 mb-2 relative">Mapas mentais</h3>
+        <p class="text-xs text-white/60 relative">Espaço pra construir e revisar seu próprio mapa, exportável.</p>
+      </div>
+
+      <div class="glass-strong rounded-3xl p-5 card-tilt relative overflow-hidden">
+        <div class="absolute -top-6 -right-6 text-6xl opacity-10">👨‍🏫</div>
+        <div class="text-3xl mb-3 relative">👨‍🏫</div>
+        <span class="pill pill-lime text-[9px]">Q2 · 2027</span>
+        <h3 class="display text-lg mt-3 mb-2 relative">Zoom com professor</h3>
+        <p class="text-xs text-white/60 relative">Agenda 1:1 direto pelo app com o professor do curso. Tutoria humana.</p>
+      </div>
+    </div>
+
+    <div class="mt-10 glass rounded-3xl p-6 max-w-3xl">
+      <div class="label-tiny text-white/45 mb-2">A TESE</div>
+      <p class="text-xl leading-relaxed">
+        Cada feature do roadmap responde uma <span class="text-white font-bold">razão diferente</span> de o aluno não voltar: solidão, tédio, abstração, falta de mestria, falta de mentor humano.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SLIDE 12: SOBRE A AUTORA ================ -->
+<section class="slide" id="s12">
+  <div class="max-w-6xl mx-auto w-full grid grid-cols-12 gap-12 items-center">
+    <div class="col-span-5 flex justify-center">
+      <div class="relative">
+        <div class="absolute inset-0 rounded-3xl" style="background:radial-gradient(circle, rgba(0,240,255,0.30), rgba(177,78,255,0.25) 50%, transparent 70%); transform:scale(1.15); filter:blur(40px); z-index:-1"></div>
+        <div class="relative rounded-3xl overflow-hidden" style="box-shadow:0 30px 80px rgba(0,240,255,0.18), 0 0 0 1px rgba(255,255,255,0.10); width:320px; aspect-ratio:3/4">
+          <img src="cris.jpg" alt="Cris Moura" class="w-full h-full object-cover" style="filter:contrast(1.05) brightness(1.02)">
+          <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(180deg, transparent 60%, rgba(5,7,20,0.6) 100%)"></div>
+          <div class="absolute bottom-4 left-4 right-4">
+            <div class="label-tiny text-white/70 mb-1">FUNDADORA · DESIGN + DEV</div>
+            <div class="display text-xl text-white">Cris Moura</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-span-7">
+      <div class="slide-num mb-4">12 / 13 · QUEM FEZ ISSO</div>
+      <h2 class="display text-5xl leading-tight mb-3">
+        Oi, eu sou a <span class="gradient-text">Cris</span>.
+      </h2>
+      <p class="text-white/65 text-lg leading-relaxed mb-8">
+        Filha, esposa, curiosa. <span class="text-white font-bold">COO da Monteiro Corp</span> e criadora do <span class="text-white font-bold">primeiro gameplay cristão</span> online e offline. Sempre disponível para aprender.
+      </p>
+
+      <div class="grid grid-cols-2 gap-3 mb-6 max-w-lg">
+        <div class="glass rounded-2xl p-4">
+          <div class="text-xl mb-1">🏢</div>
+          <div class="font-bold text-sm">COO · Monteiro Corp</div>
+          <div class="text-xs text-white/60 mt-1">Operações, produto e crescimento.</div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <div class="text-xl mb-1">🎮</div>
+          <div class="font-bold text-sm">Criadora · gameplay cristão</div>
+          <div class="text-xs text-white/60 mt-1">Primeiro do tipo, online e offline.</div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <div class="text-xl mb-1">💡</div>
+          <div class="font-bold text-sm">Curiosa por natureza</div>
+          <div class="text-xs text-white/60 mt-1">Cruza educação, jogo e propósito.</div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <div class="text-xl mb-1">📚</div>
+          <div class="font-bold text-sm">Aluna eterna</div>
+          <div class="text-xs text-white/60 mt-1">Sempre disponível para aprender.</div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl p-5 max-w-lg" style="background:linear-gradient(135deg, rgba(0,240,255,0.08), rgba(177,78,255,0.08)); border:1px solid rgba(0,240,255,0.22)">
+        <div class="label-tiny mb-2" style="color:var(--neon-cyan)">POR QUE EU CONSTRUÍ ISSO</div>
+        <p class="text-base leading-relaxed">
+          Acredito que <span class="text-white font-bold">aprendizado é um jogo</span> — e bons jogos te puxam de volta. A CEFIS já tem o conteúdo. Eu fiz a parte que faz o aluno <span class="gradient-text-cool">querer voltar</span>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SLIDE 13: ENCERRAMENTO ================ -->
+<section class="slide" id="s13">
+  <div class="max-w-5xl mx-auto w-full text-center">
+    <div class="slide-num mb-6">13 / 13 · ENCERRAMENTO</div>
+    <h2 class="display text-7xl leading-[0.95] mb-8">
+      <span class="gradient-text">476 cursos.</span><br>
+      Uma trilha.<br>
+      Zero abandono.
+    </h2>
+    <p class="text-white/65 text-xl leading-relaxed mb-10 max-w-2xl mx-auto">
+      A CEFIS já tem o catálogo. A gente fez o que faltava pra cada aluno <span class="text-white font-bold">chegar até o fim</span>.
+    </p>
+
+    <div class="flex items-center justify-center gap-4 mb-12 flex-wrap">
+      <span class="pill pill-cyan">476 CURSOS REAIS</span>
+      <span class="pill pill-violet">7 TELAS</span>
+      <span class="pill pill-lime">8 BADGES</span>
+      <span class="pill pill-magenta">SHORTS VERTICAL</span>
+      <span class="pill pill-amber">ÁUDIO REAL CDN</span>
+    </div>
+
+    <div class="flex items-center justify-center gap-3 flex-wrap">
+      <a href="index.html" target="_blank" class="btn-cta">
+        Abrir a demo
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>
+      </a>
+      <a href="https://github.com/amouracris/cefis-ai-tutor" target="_blank" class="btn-ghost">
+        Ver código no GitHub →
+      </a>
+    </div>
+
+    <div class="mt-16 text-white/35 text-xs mono">
+      CEFIS · HACKATHON DE INOVAÇÃO EM APRENDIZADO · 26/05/2026
+    </div>
+  </div>
+</section>
+
+<script>
+  // Progress rail dots
+  const slides = document.querySelectorAll('.slide');
+  const rail = document.getElementById('progress-rail');
+  slides.forEach(s => {
+    const a = document.createElement('a');
+    a.href = '#' + s.id;
+    rail.appendChild(a);
+  });
+  const dots = rail.querySelectorAll('a');
+  function updateRail() {
+    let activeIdx = 0;
+    const y = window.scrollY + window.innerHeight * 0.5;
+    slides.forEach((s, i) => {
+      if (s.offsetTop <= y) activeIdx = i;
+    });
+    dots.forEach((d, i) => d.classList.toggle('active', i === activeIdx));
+  }
+  window.addEventListener('scroll', updateRail, { passive: true });
+  updateRail();
+
+  // Particles background
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    particles = [];
+    for (let i = 0; i < 50; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.5 + 0.3,
+        vx: (Math.random() - 0.5) * 0.15,
+        vy: (Math.random() - 0.5) * 0.15,
+        a: Math.random() * 0.5 + 0.2,
+      });
+    }
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+      ctx.fillStyle = `rgba(0,240,255,${p.a})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault();
+      const cur = Array.from(slides).findIndex(s => s.getBoundingClientRect().top > 50);
+      if (cur >= 0 && slides[cur]) slides[cur].scrollIntoView({ behavior: 'smooth' });
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      e.preventDefault();
+      let cur = -1;
+      slides.forEach((s, i) => { if (s.getBoundingClientRect().top < -10) cur = i; });
+      if (cur >= 0 && slides[cur]) slides[cur].scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -2628,12 +2628,43 @@ function updateBottomNav(activeName) {
   });
 }
 
+// ============ DEMO BOOTSTRAP (deck/apresentação) ============
+function bootDemoFromURL() {
+  const params = new URLSearchParams(location.search);
+  const demo = params.get('demo');
+  if (!demo) return false;
+  // Pre-fill a Tributário/Reforma/Contador profile so screens have data
+  state.profile = {
+    role: 'contador', roleLabel: 'Contador(a)',
+    experience: 'pleno', experienceLabel: '2 a 5 anos',
+    area: 'tributario', areaLabel: 'Tributário / Fiscal',
+    goal: 'reforma', goalLabel: 'Dominar a Reforma Tributária',
+    learningStyle: 'visual', learningStyleLabel: 'Visual',
+    timePerWeek: 8, timePerWeekLabel: '6 a 10 horas',
+    deadline: 90, deadlineLabel: '3 meses',
+  };
+  state.qIndex = QUESTIONS.length;
+  state.xp = 280;
+  state.badges = new Set(['diagnostic','firstAnswer','fullOnboarding','planBuilder','ambitious','consistent']);
+  buildDiagnostico();
+  buildPlan();
+  renderDiagnostico();
+  renderPlan();
+  // Route to the requested demo target
+  if (demo === 'shorts-trailer') { openShorts('trailer'); return true; }
+  if (demo === 'shorts-full')    { openShorts('full');    return true; }
+  if (demo === 'cefi-chat')      { openCefiChat();        return true; }
+  goTo(demo);
+  return true;
+}
+
 // ============ INIT ============
 document.addEventListener('DOMContentLoaded', () => {
   renderHud();
   initCanvasBg();
   initScreenTransitions();
   initTiltEffect();
+  setTimeout(bootDemoFromURL, 50);
 });
 
 // ============ CINEMATIC SCREEN TRANSITIONS ============
